@@ -1,0 +1,49 @@
+name: Test and publish
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image
+        run: |
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+          docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "ghcr.io/${GITHUB_REPOSITORY,,}:latest" .
+          docker image ls
+      - name: Run the tests inside it
+        run: docker run --rm -v "$PWD/test:/app/test:ro" "$IMAGE:latest" node --test
+      - name: Start it from compose.yaml, as TrueNAS does
+        run: |
+          grep -q "image: $IMAGE:latest" compose.yaml
+          sudo mkdir -p /mnt/POOL/apps/stubs
+          sudo chown 568:568 /mnt/POOL/apps/stubs
+          docker compose up -d --wait --pull never
+          docker compose ps
+      - name: A saved title survives a restart
+        run: |
+          curl -fsS -H 'X-Stubs: 1' -d '{"type":"movie","title":"Metropolis","year":1927}' http://localhost:8420/api/items
+          docker compose restart
+          timeout 30 sh -c 'until curl -fs http://localhost:8420/api/health; do sleep 1; done'
+          curl -fsS --compressed http://localhost:8420/api/boot | grep -q Metropolis
+          curl -fsS http://localhost:8420/ | grep -q '<title>'
+          curl -fsS http://localhost:8420/api/media | tee /dev/stderr | grep -q '"folders":\[\]'
+          docker compose logs
+      - name: Publish
+        if: github.event_name != 'pull_request'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          tag=latest
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then tag="${GITHUB_REF_NAME#v}"; docker tag "$IMAGE:latest" "$IMAGE:$tag"; fi
+          docker push "$IMAGE:$tag"

@@ -1,0 +1,26 @@
+# Stubs on TrueNAS: Apps > Discover Apps > three-dot menu > Install via YAML.
+# Change two things before saving: POOL (your pool's name) and TZ (your time zone).
+services:
+  stubs:
+    image: ghcr.io/jlthln/stubs:latest
+    user: "568:568"          # the built-in "apps" user on TrueNAS
+    init: true
+    restart: unless-stopped
+    ports:
+      - "8420:8420"          # change the first number if 8420 is taken, or for a second person
+    environment:
+      TZ: Etc/UTC            # your time zone, such as Europe/London. Decides when "today" starts
+    volumes:
+      - /mnt/POOL/apps/stubs:/data    # each person needs a dataset of their own
+      # Optional: let Stubs read your media folders. It never writes to them.
+      # - /mnt/POOL/media:/media:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+# Adds a Web UI button to the app's card, where TrueNAS supports it.
+x-portals:
+  - name: Web UI
+    scheme: http
+    host: 0.0.0.0
+    port: 8420
+    path: /

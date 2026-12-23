@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stubs</title>
+<meta name="description" content="Your log of films, shows and games">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef0f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121419" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preload" href="/api/boot" as="fetch" crossorigin="anonymous">
+<link rel="stylesheet" href="/a/__BUILD__/app.css">
+<script type="module" src="/a/__BUILD__/app.js"></script>
+<link rel="modulepreload" href="/a/__BUILD__/core.js">
+<link rel="modulepreload" href="/a/__BUILD__/parts.js">
+<link rel="modulepreload" href="/a/__BUILD__/views.js">
+<link rel="modulepreload" href="/a/__BUILD__/detail.js">
+<link rel="modulepreload" href="/a/__BUILD__/search.js">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top" hidden>
+  <a class="logo" href="/" aria-label="Stubs, home"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M3 0h28a3 3 0 0 1 3 3v4a4 4 0 0 0 0 8v4a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3v-4a4 4 0 0 0 0-8V3a3 3 0 0 1 3-3Z"/><path class="perf" d="M23 3v16"/></svg><span>Stubs</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="/movies">Films</a><a href="/shows">Shows</a><a href="/games">Games</a><a href="/diary">Diary</a><a href="/lists">Lists</a><a href="/stats">Stats</a>
+  </nav>
+  <button class="find" data-act="search"><svg><use href="#i-search"/></svg><span>Search or add</span><kbd>/</kbd></button>
+  <a class="icon-btn" href="/settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></a>
+</header>
+<main id="main" tabindex="-1"></main>
+<nav class="tabs" id="tabs" aria-label="Sections" hidden>
+  <a href="/"><svg><use href="#i-home"/></svg>Home</a><a href="/all" data-lib><svg><use href="#i-grid"/></svg>Library</a><a href="/diary"><svg><use href="#i-stub"/></svg>Diary</a><a href="/lists"><svg><use href="#i-list"/></svg>Lists</a><a href="/stats"><svg><use href="#i-chart"/></svg>Stats</a>
+</nav>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="tip" hidden></div>
+<noscript>Stubs needs JavaScript.</noscript>
+<svg hidden aria-hidden="true" style="position:absolute">
+  <defs>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4.5 20 11v8.5h-5.5V14h-5v5.5H4Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6.5v7H4zM13.500 4H20v7h-6.500zM4 14h6.500v6H4zM13.500 14H20v6h-6.500z"/></symbol>
+  <symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-stub" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4ZM15.500 6.500v11" /></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.500 6h.01M4.500 12h.01M4.500 18h.01" stroke-width="2.600"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.500S4 14.800 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300c0 5.500-8 10.200-8 10.200Z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.500 7V4.500h5V7M7 7l1 12.500h8L17 7"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M19 11a7 7 0 0 0-12.500-3.500L5 9M5 5v4h4M5 13a7 7 0 0 0 12.500 3.500L19 15M19 19v-4h-4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2.500-2.500L20 17"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M9 9h.01M15 15h.01M12 12h.01" stroke-width="2.600"/></symbol>
+  </defs>
+</svg>
+</body>
+</html>
