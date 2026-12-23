@@ -39,11 +39,13 @@ jobs:
           curl -fsS http://localhost:8420/api/media | tee /dev/stderr | grep -q '"folders":\[\]'
           docker compose logs
       - name: Publish
+        shell: bash
         if: github.event_name != 'pull_request'
         env:
           TOKEN: ${{ github.token }}
         run: |
-          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          say() { "$@" 2>&1 | tee /tmp/out || { echo "::error::$1 $2: $(tail -n 2 /tmp/out | tr '\n' ' ')"; exit 1; }; }
+          echo "$TOKEN" | say docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           tag=latest
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then tag="${GITHUB_REF_NAME#v}"; docker tag "$IMAGE:latest" "$IMAGE:$tag"; fi
-          docker push "$IMAGE:$tag"
+          say docker push "$IMAGE:$tag"
